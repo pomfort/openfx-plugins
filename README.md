@@ -159,6 +159,8 @@ Livegrade builds the node's user interface from the plugin's parameter definitio
 
 Parameter values are static per look: the host advertises no animation support and never issues keyframe calls. `instanceChanged` is fully supported, including push buttons, and any metadata or values the plugin changes in response are read back into the user interface immediately.
 
+**Restoring a look.** When a look is loaded or recalled, Livegrade does not create a new instance with the stored values: it brings an existing instance, possibly one still holding another look's values, into the stored state. The values arrive as `instanceChanged` with `kOfxChangeUserEdited`, just like a user edit, so the plugin's change handlers run. If a handler sets other parameters in response (a preset menu filling its sliders), Livegrade writes the stored values again, so the look comes back as it was saved. A handler therefore has to accept a stored value that differs from the one it derived.
+
 For parameter types or layout hints not covered here, see [Contact](#contact).
 
 ### Time
@@ -213,6 +215,10 @@ defaults delete com.pomfort.Livegrade7 PULogDebugLogging
 > A trace logs several lines per rendered frame and per instance, so a running live signal fills a log file within seconds and pushes older files out. Switch it on for one reproduction, not for a working session.
 
 ## Changelog
+
+### Unreleased
+
+* Documented how a look is restored onto a plugin instance ([Parameters](#parameters)).
 
 ### 1.2.1
 
